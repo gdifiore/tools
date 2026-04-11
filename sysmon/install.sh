@@ -2,9 +2,17 @@
 
 # Installation script for sysmon
 
-# Install psutil if not already installed
+# Install psutil via system package manager
 echo "Installing psutil..."
-pip3 install psutil
+if command -v apt &> /dev/null; then
+    sudo apt install -y python3-psutil
+elif command -v dnf &> /dev/null; then
+    sudo dnf install -y python3-psutil
+elif command -v pacman &> /dev/null; then
+    sudo pacman -S --noconfirm python-psutil
+else
+    echo "Please install psutil manually: pip3 install --user psutil"
+fi
 
 # Copy script to user's local bin
 mkdir -p ~/.local/bin
